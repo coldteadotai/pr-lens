@@ -1,5 +1,6 @@
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, vi } from "vitest";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 
@@ -8,10 +9,10 @@ import type { Terminal } from "../../src/terminal.js";
 
 export const API = "https://canvas.test";
 export const REGISTRY = ".pr-lens/canvas.json";
-export const GOLDEN = new URL(
+export const GOLDEN = fileURLToPath(new URL(
   "../../../schema/examples/postmark-refactor.graph.json",
   import.meta.url,
-).pathname;
+));
 
 type RegistryEntry = {
   name: string;
