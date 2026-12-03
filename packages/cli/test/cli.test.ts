@@ -4,6 +4,7 @@ import { postmarkRefactorGraph } from "@coldtea/pr-lens-schema/examples";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { beforeEach, expect, test } from "vitest";
 import { run } from "../src/cli.js";
 import { COMMENT_MARKER } from "../src/comment.js";
@@ -11,7 +12,7 @@ import { GRAPH_DOCUMENT_JSON_SCHEMA } from "../src/skill-content.generated.js";
 import type { Terminal } from "../src/terminal.js";
 import { CLI_VERSION } from "../src/version.js";
 
-const GOLDEN = new URL("../../schema/examples/postmark-refactor.graph.json", import.meta.url).pathname;
+const GOLDEN = fileURLToPath(new URL("../../schema/examples/postmark-refactor.graph.json", import.meta.url));
 const CLI_INVOCATION = "npx @coldtea/pr-lens-cli@latest";
 
 let out: string[] = [];
